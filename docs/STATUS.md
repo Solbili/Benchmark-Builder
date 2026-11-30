@@ -458,10 +458,15 @@ En **Storage**: bucket privado `presupuestos`, signed URL de 7 días.
       crédito, vigentes desde el 27/11. Las vigencias anteriores cerraron el
       26/11; los presupuestos emitidos no cambian. La migración 25 nunca se
       había aplicado en producción: la 26 trae su `crear_presupuesto()`
-      De esa planilla se cargó sólo la lista particular: las columnas y
-      tablas de obras sociales (coseguro Sancor, Sancor y Swiss Medical por
-      código, Boreal, APROSS y Nobis) **no se cargan**, por decisión del
-      consultorio
+      El 30/11 llegó la versión en Excel con lo que paga cada obra social y
+      lo que abona el paciente, y se cargaron Swiss Medical (6), Boreal (6)
+      y Nobis B200 → `NOBIS` (5): monto = «Paga O.S.» + «Paciente» con
+      cobertura de monto fijo = «Paga O.S.», así el a-cargo es exactamente
+      la columna «Paciente». Sin precio con tarjeta. Las celdas vacías o
+      «Particular» no se cargan: el wizard ya cotiza como particular.
+      Falta definir Sancor (`SANCOR` y/o `SANCOR JOSE`) y qué valores de
+      APROSS van a la única `APROSS` (la planilla trae los de Ana Bertello
+      y los de Niccole)
 - [x] Precio en crédito (3 cuotas sin interés, los miércoles) como segundo
       precio de lista: se carga en la vigencia, el wizard lo copia del arancel
       y el documento congela el total en crédito. Detalle, preview del paso 3,
