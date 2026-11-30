@@ -1,6 +1,6 @@
 # Estado del proyecto — Smile Lab · Presupuestos
 
-> **Última actualización:** 2026-11-27
+> **Última actualización:** 2026-11-30
 > Este documento es la fuente de verdad del estado del proyecto. Si cambia el
 > esquema, el pipeline, una pantalla o una variable de entorno, se actualiza
 > acá **en el mismo commit**.
@@ -469,6 +469,11 @@ En **Storage**: bucket privado `presupuestos`, signed URL de 7 días.
       (`PAGO_CREDITO` en `lib/formato.ts`). Con el monto editado a mano el
       ítem deja de ofrecerlo: la lista no dice cuánto sería ESE precio en
       crédito (`creditoDelItem()`)
+- [x] El precio con tarjeta se ve donde se arma el presupuesto: cada ítem del
+      paso 2 muestra su a-cargo con tarjeta debajo del de efectivo, y el pie
+      del paso 2 el total (`totalCreditoBorrador()`). En la grilla de
+      aranceles se nombra «Tarjeta 3 cuotas», que es como lo busca el
+      consultorio, no «Crédito»
 
 - [x] Suite de tests del núcleo: `npm test` (40 casos sobre `lib/calculo.ts`,
       `lib/formato.ts` y `lib/estados.ts`) y `npm run test:paridad`, que
@@ -699,8 +704,8 @@ antes de aceptarlo. Los que resultaron reales:
 - [ ] Registro de autorizaciones previas de obra social.
 - [ ] Cuotas con interés o financiación en más de dos pagos.
 - [ ] Precio en crédito: cargarlo también desde el alta rápida de arancel del
-      wizard (hoy sólo desde la pantalla 10), mostrarlo por ítem en el paso 2
-      y en la tabla del detalle (hoy sólo en los totales), y sumar al preview
+      wizard (hoy sólo desde la pantalla 10), mostrarlo por ítem en la tabla
+      del detalle (hoy sólo en los totales), y sumar al preview
       del aumento masivo la columna de crédito (la RPC ya lo sube).
 - [ ] Precios en dólares: «Implantes 650 USD» de la lista nueva no se puede
       cargar, la base sólo maneja pesos.

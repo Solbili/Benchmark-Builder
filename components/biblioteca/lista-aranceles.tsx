@@ -301,7 +301,7 @@ function Precio({
         </span>
         {(celda.vigente ?? celda.programada)?.monto_credito != null && (
           <span className="block t-helper tnum">
-            Crédito {money((celda.vigente ?? celda.programada)!.monto_credito)}
+            Tarjeta 3 cuotas {money((celda.vigente ?? celda.programada)!.monto_credito)}
           </span>
         )}
         {celda.vigente && celda.programada && (
