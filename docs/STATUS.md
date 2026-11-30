@@ -1,6 +1,6 @@
 # Estado del proyecto — Smile Lab · Presupuestos
 
-> **Última actualización:** 2026-11-27
+> **Última actualización:** 2026-11-30
 > Este documento es la fuente de verdad del estado del proyecto. Si cambia el
 > esquema, el pipeline, una pantalla o una variable de entorno, se actualiza
 > acá **en el mismo commit**.
@@ -458,10 +458,15 @@ En **Storage**: bucket privado `presupuestos`, signed URL de 7 días.
       crédito, vigentes desde el 27/11. Las vigencias anteriores cerraron el
       26/11; los presupuestos emitidos no cambian. La migración 25 nunca se
       había aplicado en producción: la 26 trae su `crear_presupuesto()`
-      De esa planilla se cargó sólo la lista particular: las columnas y
-      tablas de obras sociales (coseguro Sancor, Sancor y Swiss Medical por
-      código, Boreal, APROSS y Nobis) **no se cargan**, por decisión del
-      consultorio
+      El 30/11 llegó la versión en Excel con lo que paga cada obra social y
+      lo que abona el paciente, y se cargaron Swiss Medical (6), Boreal (6)
+      y Nobis B200 → `NOBIS` (5): monto = «Paga O.S.» + «Paciente» con
+      cobertura de monto fijo = «Paga O.S.», así el a-cargo es exactamente
+      la columna «Paciente». Sin precio con tarjeta. Las celdas vacías o
+      «Particular» no se cargan: el wizard ya cotiza como particular.
+      Sancor se cargó igual en `SANCOR` y en `SANCOR JOSE` (6 cada una).
+      Falta definir qué valores de APROSS van a la única `APROSS` (la
+      planilla trae los de Ana Bertello y los de Niccole)
 - [x] Precio en crédito (3 cuotas sin interés, los miércoles) como segundo
       precio de lista: se carga en la vigencia, el wizard lo copia del arancel
       y el documento congela el total en crédito. Detalle, preview del paso 3,
@@ -469,6 +474,11 @@ En **Storage**: bucket privado `presupuestos`, signed URL de 7 días.
       (`PAGO_CREDITO` en `lib/formato.ts`). Con el monto editado a mano el
       ítem deja de ofrecerlo: la lista no dice cuánto sería ESE precio en
       crédito (`creditoDelItem()`)
+- [x] El precio con tarjeta se ve donde se arma el presupuesto: cada ítem del
+      paso 2 muestra su a-cargo con tarjeta debajo del de efectivo, y el pie
+      del paso 2 el total (`totalCreditoBorrador()`). En la grilla de
+      aranceles se nombra «Tarjeta 3 cuotas», que es como lo busca el
+      consultorio, no «Crédito»
 
 - [x] Suite de tests del núcleo: `npm test` (40 casos sobre `lib/calculo.ts`,
       `lib/formato.ts` y `lib/estados.ts`) y `npm run test:paridad`, que
@@ -699,8 +709,8 @@ antes de aceptarlo. Los que resultaron reales:
 - [ ] Registro de autorizaciones previas de obra social.
 - [ ] Cuotas con interés o financiación en más de dos pagos.
 - [ ] Precio en crédito: cargarlo también desde el alta rápida de arancel del
-      wizard (hoy sólo desde la pantalla 10), mostrarlo por ítem en el paso 2
-      y en la tabla del detalle (hoy sólo en los totales), y sumar al preview
+      wizard (hoy sólo desde la pantalla 10), mostrarlo por ítem en la tabla
+      del detalle (hoy sólo en los totales), y sumar al preview
       del aumento masivo la columna de crédito (la RPC ya lo sube).
 - [ ] Precios en dólares: «Implantes 650 USD» de la lista nueva no se puede
       cargar, la base sólo maneja pesos.

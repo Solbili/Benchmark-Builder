@@ -10,6 +10,7 @@
 import { addDays, parseISO } from 'date-fns'
 
 import type { PayloadPresupuesto } from '@/app/actions/presupuestos'
+import { totalCredito } from '@/lib/calculo'
 import { isoDate } from '@/lib/formato'
 import type {
   Arancel,
@@ -197,6 +198,14 @@ export function restaurarArancel(item: ItemBorrador): ItemBorrador {
 /** ¿El ítem se puede restaurar? Sólo si guardamos de dónde venía. */
 export function tieneArancelDeReferencia(item: ItemBorrador): boolean {
   return item.cobertura_original_tipo !== null || item.monto_original !== null
+}
+
+/**
+ * Total a cargo pagando con tarjeta, con la misma regla que congela
+ * `crear_presupuesto()`. `null` = ningún ítem lo ofrece.
+ */
+export function totalCreditoBorrador(items: ItemBorrador[]): number | null {
+  return totalCredito(items.map((i) => ({ ...i, monto_credito: creditoDelItem(i) })))
 }
 
 /** Borrador → payload de `crearPresupuesto`. */

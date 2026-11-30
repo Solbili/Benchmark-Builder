@@ -29,7 +29,7 @@
 
 import * as React from 'react'
 
-import { calcularItem, calcularTotales, repartirCuotas, totalCredito } from '@/lib/calculo'
+import { calcularItem, calcularTotales, repartirCuotas } from '@/lib/calculo'
 import {
   fechaCorta,
   fechaLarga,
@@ -41,7 +41,7 @@ import type { BorradorPresupuesto, CoberturaTipo, ItemBorrador, Paciente } from 
 import { datosConsultorio } from '@/lib/pdf/consultorio'
 import { cn } from '@/lib/utils'
 
-import { creditoDelItem } from './borrador'
+import { totalCreditoBorrador } from './borrador'
 
 // La misma constante que imprime el PDF: el preview del paso 3 tiene que
 // mostrar exactamente lo que va a salir en el documento.
@@ -86,9 +86,7 @@ export function PreviewPdf({
 }) {
   const totales = calcularTotales(borrador.items)
   // Misma regla que congela `crear_presupuesto()`.
-  const aCargoEnCredito = totalCredito(
-    borrador.items.map((i) => ({ ...i, monto_credito: creditoDelItem(i) })),
-  )
+  const aCargoEnCredito = totalCreditoBorrador(borrador.items)
   const montosCuotas = repartirCuotas(
     totales.aCargo,
     borrador.cuotas.map((c) => c.porcentaje),

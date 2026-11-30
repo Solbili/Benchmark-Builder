@@ -34,12 +34,17 @@ import {
   Tr,
   Button,
 } from '@/components/ui'
-import { calcularItem, type CoberturaTipo } from '@/lib/calculo'
+import { aCargoCredito, calcularItem, type CoberturaTipo } from '@/lib/calculo'
 import { money, porcentaje as fmtPorcentaje } from '@/lib/formato'
 import type { ItemBorrador } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-import { conCoberturaEditada, conMontoEditado, restaurarArancel } from './borrador'
+import {
+  conCoberturaEditada,
+  conMontoEditado,
+  creditoDelItem,
+  restaurarArancel,
+} from './borrador'
 import { InputPorcentaje } from './form-arancel'
 
 /** "60 %", "$ 12.000", "que no cubre nada" — para el helper auditable. */
@@ -156,6 +161,21 @@ function FranjaOverride({ item, onCambiar, idBase }: PropsItem & { idBase: strin
   )
 }
 
+/**
+ * Lo que queda a cargo pagando con tarjeta, debajo del de efectivo.
+ * Nada si el ítem no tiene precio en crédito o si el monto se editó a
+ * mano (ver `creditoDelItem`).
+ */
+function ACargoTarjeta({ item }: { item: ItemBorrador }) {
+  const credito = creditoDelItem(item)
+  if (credito === null) return null
+  return (
+    <span className="block t-helper whitespace-nowrap tnum">
+      Tarjeta {money(aCargoCredito(credito, item.cobertura_tipo, item.cobertura_valor))}
+    </span>
+  )
+}
+
 /* ═══════════════════════════════════════════════════════════
    Desktop
    ═══════════════════════════════════════════════════════════ */
@@ -204,6 +224,7 @@ function FilaItem({ item, onCambiar, onQuitar }: PropsItem) {
           <span className="inline-block pt-2">
             <Monto valor={aCargo} jerarquia="fuerte" />
           </span>
+          <ACargoTarjeta item={item} />
         </Td>
 
         <Td className="align-top">
@@ -252,6 +273,7 @@ function CardItem({ item, onCambiar, onQuitar }: PropsItem) {
         <div className="text-right">
           <p className="t-label">A cargo</p>
           <Monto valor={aCargo} jerarquia="fuerte" className="text-[17px]" />
+          <ACargoTarjeta item={item} />
         </div>
       </div>
 

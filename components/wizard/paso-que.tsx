@@ -18,11 +18,11 @@ import { toast } from 'sonner'
 
 import { Banner, Button, EmptyState, Field, Kbd, Monto } from '@/components/ui'
 import { calcularTotales } from '@/lib/calculo'
-import { money } from '@/lib/formato'
+import { money, PAGO_CREDITO_CORTO } from '@/lib/formato'
 import type { Arancel, BorradorPresupuesto, ItemBorrador, Prestacion } from '@/lib/types'
 
 import { abrirBuscador } from './atajos'
-import { itemComoParticular, itemDesdeArancel } from './borrador'
+import { itemComoParticular, itemDesdeArancel, totalCreditoBorrador } from './borrador'
 import { Capa, enfocar } from './capa'
 import { buscarAranceles } from './consultas'
 import { FormArancel } from './form-arancel'
@@ -65,6 +65,7 @@ export function PasoQue({
 
   const nombreObraSocial = borrador.obra_social_nombre ?? 'Particular'
   const totales = calcularTotales(borrador.items)
+  const aCargoTarjeta = totalCreditoBorrador(borrador.items)
 
   /**
    * Ids ya cargados, memoizados.
@@ -338,6 +339,11 @@ export function PasoQue({
               <div className="text-right">
                 <p className="t-label">A cargo del paciente</p>
                 <Monto valor={totales.aCargo} jerarquia="hero" />
+                {aCargoTarjeta !== null && (
+                  <p className="t-helper">
+                    {PAGO_CREDITO_CORTO}: <Monto valor={aCargoTarjeta} jerarquia="fuerte" />
+                  </p>
+                )}
               </div>
             </div>
           </div>
