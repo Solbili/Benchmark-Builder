@@ -464,9 +464,9 @@ En **Storage**: bucket privado `presupuestos`, signed URL de 7 días.
       cobertura de monto fijo = «Paga O.S.», así el a-cargo es exactamente
       la columna «Paciente». Sin precio con tarjeta. Las celdas vacías o
       «Particular» no se cargan: el wizard ya cotiza como particular.
-      Falta definir Sancor (`SANCOR` y/o `SANCOR JOSE`) y qué valores de
-      APROSS van a la única `APROSS` (la planilla trae los de Ana Bertello
-      y los de Niccole)
+      Sancor se cargó igual en `SANCOR` y en `SANCOR JOSE` (6 cada una).
+      Falta definir qué valores de APROSS van a la única `APROSS` (la
+      planilla trae los de Ana Bertello y los de Niccole)
 - [x] Precio en crédito (3 cuotas sin interés, los miércoles) como segundo
       precio de lista: se carga en la vigencia, el wizard lo copia del arancel
       y el documento congela el total en crédito. Detalle, preview del paso 3,
